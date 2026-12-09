@@ -12,6 +12,8 @@ on:
       - "src/main/input/**"
       - "src/main/resources/**"
       - "oslo-ld-kit/**"
+      - "flux/**"
+      - "mkdocs-flux.yml"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -64,8 +66,28 @@ jobs:
       - name: MkDocs installeren
         run: pip install -r docs/requirements.txt
 
+      # Het thema in de Vlaamse huisstijl (Flux): de bundel met de web-componenten, in flux/theme/assets/flux/.
+      # Terug naar Material: deze drie stappen weg en `-f mkdocs-flux.yml` uit de laatste stap.
+      - name: pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: flux/package.json
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: flux/pnpm-lock.yaml
+
+      - name: Flux-thema bouwen
+        working-directory: flux
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
       - name: Bouwen en publiceren
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdocs gh-deploy --strict --force
+          mkdocs gh-deploy --strict --force -f mkdocs-flux.yml

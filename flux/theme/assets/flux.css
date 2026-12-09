@@ -1,0 +1,277 @@
+/*
+ * De stylesheet van het Flux-thema voor MkDocs: enkel wat Flux niet heeft (codeblokken, diagrammen, de inhoud naast
+ * de navigatie van vl-dashboard), met de Flux-variabelen. De codeblokken komen van Pygments (pymdownx.highlight),
+ * met de kleuren onderaan. 1rem = 10px in Flux.
+ */
+
+/*
+ * Geen flits van ruwe inhoud bij het laden: de layout en de opmaak zitten in web-componenten, die pas hun stijl
+ * krijgen als assets/flux/flux.js ze definieert. Tot dan blijft de pagina leeg. src/flux.js registreert alle
+ * componenten in één keer, dus zodra vl-dashboard gedefinieerd is, zijn de andere het ook.
+ */
+vl-dashboard:not(:defined) {
+    visibility: hidden;
+}
+
+/*
+ * Zonder vl-header-next en vl-footer-next: vl-dashboard trekt 43px en 128px af van zijn hoogte (100dvh). Hier geen
+ * header, en de eigen footer (.ssn-footer, na vl-dashboard) met een vaste hoogte, zodat ze altijd in beeld staat, zoals
+ * vl-footer-next. Deze variabelen staan (nog) niet in de documentatie van Flux: kijk ze na bij een upgrade.
+ */
+vl-dashboard {
+    --vl-dashboard-header-height: 0px;
+    --vl-dashboard-footer-height: var(--ssn-footer-height);
+}
+
+:root {
+    /* De hoogte van de footer: de tekst (1.4rem) op hoogstens twee regels, vanaf 1024px. */
+    --ssn-footer-height: 5rem;
+    --ssn-code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --ssn-code-size: 0.85em;
+    --ssn-code-padding: 0 0.2941em;
+    --ssn-code-radius: 0.2rem;
+    --ssn-code-background: rgb(232, 235, 238);
+    --ssn-code-color: var(--vl-color--text-default);
+}
+
+
+/* Inline code in een tabel: vl-table stijlt code niet (in vl-typography zet hooks/flux.py custom-css). */
+vl-table code {
+    font-family: var(--ssn-code-font);
+    font-size: var(--ssn-code-size);
+    padding: var(--ssn-code-padding);
+    border-radius: var(--ssn-code-radius);
+    background: var(--ssn-code-background);
+    color: var(--ssn-code-color);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/*
+ * Tijdelijk, tot Flux het zelf doet: de links in een vl-nav-sub springen in ten opzichte van het label (icoon + gap,
+ * 2.4rem). De padding staat op de host, zodat de actieve achtergrond en de balk over de volle
+ * breedte lopen. In een ingeklapte navigatie (vanaf 1024px) is er geen inspringing.
+ */
+vl-nav-sub > vl-nav-link {
+    padding-left: 2.4rem;
+}
+
+@media screen and (min-width: 1024px) {
+    vl-nav-sub > vl-nav-link[collapsed] {
+        padding-left: 0;
+    }
+}
+
+/*
+ * De voettekst (base.html): Flux heeft enkel vl-footer-next, de widget van Digitaal Vlaanderen. Vanaf 1024px even hoog
+ * als wat vl-dashboard ervoor vrijlaat; daaronder scrolt de hele pagina, en de footer staat onderaan.
+ */
+.ssn-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    border-top: 1px solid var(--vl-color--border-default);
+    background-color: var(--vl-color--background-subtle);
+    padding-inline: var(--vl-spacing--medium);
+    font-size: 1.4rem;
+}
+
+
+/* Vorige en volgende pagina, onder de inhoud. */
+.ssn-footer__pager {
+    box-sizing: border-box;
+    max-width: 128rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--vl-spacing--small);
+    padding-block: var(--vl-spacing--medium);
+    padding-inline: var(--vl-dashboard-content-inline-padding);
+    border-top: 1px solid var(--vl-color--border-default);
+}
+
+.ssn-footer__next {
+    margin-inline-start: auto;
+}
+
+.ssn-footer__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vl-spacing--small) var(--vl-spacing--medium);
+    padding-block: var(--vl-spacing--small);
+}
+
+.ssn-footer__logo {
+    width: 12rem;
+    height: auto;
+}
+
+.ssn-footer__brand vl-typography {
+    flex: 1 1 32rem;
+    max-width: 60rem;
+}
+
+.ssn-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--vl-spacing--small);
+    padding-block: var(--vl-spacing--small);
+    border-top: 1px solid var(--vl-color--border-default);
+    color: var(--vl-color--text-subtle);
+}
+
+/* Vanaf 1024px zo laag mogelijk: het beeldmerk, de tekst en het copyright op één rij. */
+@media screen and (min-width: 1024px) {
+    .ssn-footer {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--vl-spacing--medium);
+        height: var(--ssn-footer-height);
+        overflow: hidden;
+    }
+
+    .ssn-footer__brand {
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        padding-block: 0;
+    }
+
+    .ssn-footer__brand vl-typography {
+        max-width: none;
+    }
+
+    .ssn-footer__logo {
+        width: 8rem;
+    }
+
+    .ssn-footer__meta {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0;
+        padding-block: 0;
+        border-top: 0;
+    }
+}
+
+.ssn-inhoud {
+    box-sizing: border-box;
+    max-width: 128rem;
+    padding-block: var(--vl-spacing--medium);
+    padding-inline: var(--vl-dashboard-content-inline-padding);
+    /* De inhoudstafel onder de vl-dashboard-header (8,8rem), die bovenaan het scrollkader blijft staan. */
+    --vl-side-navigation-top: 10rem;
+}
+
+/* Codeblokken van Pygments: div.highlight.ssn-code > pre > code. */
+.ssn-code pre {
+    margin: 0;
+    padding: 1.5rem;
+    overflow-x: auto;
+    background-color: var(--vl-color--background-subtle);
+    border: 1px solid var(--vl-color--border-default);
+    color: var(--vl-color--text-default);
+    font-family: var(--ssn-code-font);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    tab-size: 4;
+}
+
+.ssn-code pre:focus-visible {
+    outline: 3px solid var(--vl-color--action);
+    outline-offset: 2px;
+}
+
+.ssn-diagram {
+    margin: 0;
+    padding: 1.5rem;
+    overflow-x: auto;
+    background-color: var(--vl-color--background-default);
+    border: 1px solid var(--vl-color--border-default);
+}
+
+.ssn-diagram pre.mermaid {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: none;
+}
+
+/* Zolang Mermaid de bron nog niet omzette, de tekst niet tonen. */
+.ssn-diagram pre.mermaid:not([data-processed]) {
+    visibility: hidden;
+    min-height: 10rem;
+}
+
+/* De kleuren van Pygments 2.21 (stijl "default"), met: pygmentize -S default -f html -a .ssn-code */
+.ssn-code .c { color: #3D7B7B; font-style: italic } /* Comment */
+.ssn-code .err { border: 1px solid #F00 } /* Error */
+.ssn-code .k { color: #008000; font-weight: bold } /* Keyword */
+.ssn-code .o { color: #666 } /* Operator */
+.ssn-code .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.ssn-code .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.ssn-code .cp { color: #9C6500 } /* Comment.Preproc */
+.ssn-code .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.ssn-code .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.ssn-code .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.ssn-code .gd { color: #A00000 } /* Generic.Deleted */
+.ssn-code .ge { font-style: italic } /* Generic.Emph */
+.ssn-code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.ssn-code .gr { color: #E40000 } /* Generic.Error */
+.ssn-code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.ssn-code .gi { color: #008400 } /* Generic.Inserted */
+.ssn-code .go { color: #717171 } /* Generic.Output */
+.ssn-code .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.ssn-code .gs { font-weight: bold } /* Generic.Strong */
+.ssn-code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.ssn-code .gt { color: #04D } /* Generic.Traceback */
+.ssn-code .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.ssn-code .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.ssn-code .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.ssn-code .kp { color: #008000 } /* Keyword.Pseudo */
+.ssn-code .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.ssn-code .kt { color: #B00040 } /* Keyword.Type */
+.ssn-code .m { color: #666 } /* Literal.Number */
+.ssn-code .s { color: #BA2121 } /* Literal.String */
+.ssn-code .na { color: #687822 } /* Name.Attribute */
+.ssn-code .nb { color: #008000 } /* Name.Builtin */
+.ssn-code .nc { color: #00F; font-weight: bold } /* Name.Class */
+.ssn-code .no { color: #800 } /* Name.Constant */
+.ssn-code .nd { color: #A2F } /* Name.Decorator */
+.ssn-code .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.ssn-code .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.ssn-code .nf { color: #00F } /* Name.Function */
+.ssn-code .nl { color: #767600 } /* Name.Label */
+.ssn-code .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.ssn-code .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.ssn-code .nv { color: #19177C } /* Name.Variable */
+.ssn-code .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.ssn-code .w { color: #BBB } /* Text.Whitespace */
+.ssn-code .mb { color: #666 } /* Literal.Number.Bin */
+.ssn-code .mf { color: #666 } /* Literal.Number.Float */
+.ssn-code .mh { color: #666 } /* Literal.Number.Hex */
+.ssn-code .mi { color: #666 } /* Literal.Number.Integer */
+.ssn-code .mo { color: #666 } /* Literal.Number.Oct */
+.ssn-code .sa { color: #BA2121 } /* Literal.String.Affix */
+.ssn-code .sb { color: #BA2121 } /* Literal.String.Backtick */
+.ssn-code .sc { color: #BA2121 } /* Literal.String.Char */
+.ssn-code .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.ssn-code .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.ssn-code .s2 { color: #BA2121 } /* Literal.String.Double */
+.ssn-code .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.ssn-code .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.ssn-code .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.ssn-code .sx { color: #008000 } /* Literal.String.Other */
+.ssn-code .sr { color: #A45A77 } /* Literal.String.Regex */
+.ssn-code .s1 { color: #BA2121 } /* Literal.String.Single */
+.ssn-code .ss { color: #19177C } /* Literal.String.Symbol */
+.ssn-code .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.ssn-code .fm { color: #00F } /* Name.Function.Magic */
+.ssn-code .vc { color: #19177C } /* Name.Variable.Class */
+.ssn-code .vg { color: #19177C } /* Name.Variable.Global */
+.ssn-code .vi { color: #19177C } /* Name.Variable.Instance */
+.ssn-code .vm { color: #19177C } /* Name.Variable.Magic */
+.ssn-code .il { color: #666 } /* Literal.Number.Integer.Long */

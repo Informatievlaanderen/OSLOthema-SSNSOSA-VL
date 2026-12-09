@@ -1,0 +1,103 @@
+{#-
+    Het Flux-thema voor MkDocs: de layout van Structures/dashboard (vl-dashboard). De navigatie komt uit `nav` van MkDocs, de inhoud uit page.content, die hooks/flux.py naar
+    Flux-componenten omzette. main.html (een pagina) en search.html (de zoekresultaten) vullen de blokken in.
+-#}
+{%- set huidig_titel = page.title if page and page.title else config.site_name -%}
+<!doctype html>
+<html lang="{{ config.theme.language or 'nl' }}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block titel %}{% if huidig_titel == config.site_name %}{{ config.site_name | e }}{% else %}{{ huidig_titel | e }} · {{ config.site_name | e }}{% endif %}{% endblock %}</title>
+    {%- if config.site_description %}
+    <meta name="description" content="{{ config.site_description | e }}" />
+    {%- endif %}
+    {%- if page and page.canonical_url %}
+    <link rel="canonical" href="{{ page.canonical_url }}" />
+    {%- endif %}
+    {%- if config.theme.favicon %}
+    <link rel="icon" href="{{ config.theme.favicon | url }}" />
+    {%- endif %}
+    <link rel="stylesheet" href="{{ 'assets/flux.css' | url }}" />
+    <script type="module" src="{{ 'assets/flux/flux.js' | url }}"></script>
+</head>
+<body>
+<!-- Structures/dashboard: de links hebben geen iconen, dus not-collapsible. -->
+<vl-dashboard user-name="{{ config.site_name | e }}" user-icon="vlaanderen" not-collapsible>
+    {#- De navigatie: het hoofdstuk van de pagina als vl-nav-sub met zijn pagina's (het label linkt naar het overzicht,
+        de index.md van het hoofdstuk), de andere hoofdstukken als vl-nav-link naar hun eerste pagina. vl-nav-sub klapt
+        niet in: alle hoofdstukken open zou een lijst van een tachtigtal links geven. #}
+    {%- for item in nav %}
+    {%- if item.children %}
+    {%- set eerste = item.children[0] %}
+    {%- set index = eerste if eerste.is_page and eerste.file.src_uri.endswith('index.md') else none %}
+    {%- if item.active %}
+    <vl-nav-sub slot="nav-main" label="{{ item.title | e }}"{% if index %} href="{{ index.url | url }}"{% if index.active %} active{% endif %}{% endif %}>
+        {%- for kind in item.children if kind.is_page and kind != index %}
+        <vl-nav-link href="{{ kind.url | url }}"{% if kind.active %} active{% endif %}>{{ kind.title | e }}</vl-nav-link>
+        {%- endfor %}
+    </vl-nav-sub>
+    {%- else %}
+    <vl-nav-link slot="nav-main" href="{{ item.children[0].url | url }}">{{ item.title | e }}</vl-nav-link>
+    {%- endif %}
+    {%- elif item.is_page %}
+    <vl-nav-link slot="nav-main" href="{{ item.url | url }}"{% if item.active %} active{% endif %}>{{ item.title | e }}</vl-nav-link>
+    {%- endif %}
+    {%- endfor %}
+
+    <div slot="content">
+        <vl-dashboard-header page-title="{% block paginatitel %}{{ (page.meta.flux_titel if page and page.meta and page.meta.flux_titel else huidig_titel) | e }}{% endblock %}">
+            <!-- Zoeken in de index van de search-plugin van MkDocs, op search.html (assets/flux/flux.js). -->
+            <form slot="header-actions" role="search" aria-label="Zoeken in {{ config.site_name | e }}" data-zoekpagina="{{ 'search.html' | url }}">
+                <div class="vl-group vl-group--input-group">
+                    <vl-input-field input-group block type="search" name="q" label="Zoekterm" autocomplete="off"></vl-input-field>
+                    <vl-button input-group icon="search" type="submit" label="Zoeken" tertiary></vl-button>
+                </div>
+            </form>
+            {%- if config.repo_url %}
+            <vl-button slot="header-actions" cta-link="{{ config.repo_url | e }}" external tertiary>{{ config.repo_name | e }} op GitHub</vl-button>
+            {%- endif %}
+        </vl-dashboard-header>
+        <div class="ssn-inhoud">
+            {% block inhoud %}{% endblock %}
+        </div>
+        {#- Vorige en volgende pagina (navigation.footer van Material), onder de inhoud van de pagina. #}
+        {%- if page and (page.previous_page or page.next_page) %}
+            <nav class="ssn-footer__pager" aria-label="Vorige en volgende pagina">
+                {%- if page.previous_page %}
+                <vl-link href="{{ page.previous_page.url | url }}" icon="arrow-left" icon-placement="before">Vorige: {{ page.previous_page.title | e }}</vl-link>
+                {%- endif %}
+                {%- if page.next_page %}
+                <vl-link class="ssn-footer__next" href="{{ page.next_page.url | url }}" icon="arrow-right" icon-placement="after">Volgende: {{ page.next_page.title | e }}</vl-link>
+                {%- endif %}
+            </nav>
+        {%- endif %}
+    </div>
+
+</vl-dashboard>
+
+{#- De voettekst van de bron (overrides/partials/footer.html) in de stijl van vl-footer-next, op de plaats van
+    vl-footer-next: het beeldmerk met de tekst, en het copyright (de link naar GitHub staat in de header). Niet in het slot footer van
+    vl-dashboard: dat staat in de rij naast de navigatie en de inhoud (vl-footer-next zet zijn widget onderaan in de
+    body, en laat het slot leeg). #}
+<footer class="ssn-footer">
+            <div class="ssn-footer__brand">
+                <img class="ssn-footer__logo" src="{{ 'assets/vlaanderen.svg' | url }}" alt="Vlaanderen verbeelding werkt" width="239" height="95" />
+                <vl-typography>
+                    <p>
+                        Een referentiewerk van Informatie Vlaanderen (OSLO), Vlaamse overheid. De regels, patronen en
+                        werkwijzen komen uit de modelleergids <a href="https://github.com/milieuinfo/oslo-ld-kit">oslo-ld-kit</a>
+                        {%- if config.repo_url %};
+                        de datavoorbeelden uit <a href="{{ config.repo_url | e }}">{{ config.repo_name | e }}</a>
+                        {%- endif %}.
+                    </p>
+                </vl-typography>
+            </div>
+            <div class="ssn-footer__meta">
+                {%- if config.copyright %}
+                <span>{{ config.copyright }}</span>
+                {%- endif %}
+            </div>
+</footer>
+</body>
+</html>

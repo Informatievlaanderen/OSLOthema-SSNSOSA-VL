@@ -1,0 +1,16 @@
+{#- Een pagina: de inhoud, met "Op deze pagina" van vl-side-navigation-layout-next ernaast. -#}
+{% extends "base.html" %}
+{% block inhoud %}
+<vl-side-navigation-layout-next heading-root-selector="#pagina-inhoud" navigation-title="Op deze pagina">
+    <!-- Een eigen vl-side-navigation-next voor closed (op mobiel dicht bij het laden) en custom-css (een lange
+         inhoudstafel scrolt binnen het scherm), die de layout niet doorgeeft. -->
+    <vl-side-navigation-next slot="navigation" heading-root-selector="#pagina-inhoud" closed
+        custom-css="table-of-contents { display: block; }"></vl-side-navigation-next>
+    <div slot="content" id="pagina-inhoud" class="vl-stacked vl-stacked-medium">
+{{ page.content }}
+        {%- if config.repo_url and page.file %}
+        <vl-link href="{{ config.repo_url | e }}/blob/main/docs/{{ page.file.src_uri }}" external small>Bron van deze pagina op GitHub</vl-link>
+        {%- endif %}
+    </div>
+</vl-side-navigation-layout-next>
+{% endblock %}

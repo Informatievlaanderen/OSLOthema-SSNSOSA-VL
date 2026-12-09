@@ -1,0 +1,9 @@
+{#- De pagina voor een pad zonder bestand. -#}
+{% extends "base.html" %}
+{% block titel %}Pagina niet gevonden · {{ config.site_name | e }}{% endblock %}
+{% block paginatitel %}Pagina niet gevonden{% endblock %}
+{% block inhoud %}
+<vl-typography>
+    <p>Deze pagina bestaat niet. Ga naar de <a href="{{ nav.homepage.url | url }}">startpagina</a>, of zoek hierboven.</p>
+</vl-typography>
+{% endblock %}
