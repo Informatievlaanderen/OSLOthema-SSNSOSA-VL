@@ -1,0 +1,21 @@
+# Het referentiewerk in de Vlaamse huisstijl, met de Flux web-componenten (@domg-wc) in plaats van Material.
+# Alles uit mkdocs.yml geldt (nav, Markdown-extensies, de hook van de kit, search); enkel het thema wijzigt.
+# Eerst de bundel van het thema bouwen (zie flux/README.md), dan:
+#   mkdocs serve -f mkdocs-flux.yml
+#   mkdocs build -f mkdocs-flux.yml
+INHERIT: mkdocs.yml
+
+theme:
+  name: null
+  custom_dir: flux/theme
+  language: nl
+  static_templates:
+    - search.html
+    - 404.html
+
+# De huisstijl voor Material (docs/stylesheets/extra.css) is niet nodig: Flux brengt de huisstijl mee.
+extra_css: []
+
+hooks:
+  - docs/_hooks/kit.py
+  - flux/hooks/flux.py

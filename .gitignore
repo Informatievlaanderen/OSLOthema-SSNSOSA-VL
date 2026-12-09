@@ -14,6 +14,10 @@ src/main/input/Nigella-Lawson-Brownies/sds-vergelijking.md
 site/
 .cache/
 
+# Flux-thema: dependencies en de gebouwde bundel (npm run build in flux/)
+flux/node_modules/
+flux/theme/assets/flux/
+
 # Business case ELF-meetnet: bevat namen van medewerkers, niet in versiebeheer (samenvatting in elf/README.md)
 src/main/input/elf/source/business-case.pdf
 

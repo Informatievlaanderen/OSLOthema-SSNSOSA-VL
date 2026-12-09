@@ -111,7 +111,9 @@ mkdocs serve
 
 De regelteksten en patronen komen bij het bouwen uit `oslo-ld-kit/guide/`, de Turtle en de
 diagrammen van de casussen rechtstreeks uit `src/main/input/`. De workflow
-`.github/workflows/docs.yml` valideert eerst alle voorbeelden en publiceert daarna op `gh-pages`.
+`.github/workflows/docs.yml` valideert eerst alle voorbeelden en publiceert daarna op `gh-pages`,
+in de Vlaamse huisstijl met het Flux-thema in `flux/` (`mkdocs-flux.yml`, zie
+[flux/README.md](flux/README.md)).
 
 ## Modelleerregels
 

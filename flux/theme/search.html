@@ -1,0 +1,7 @@
+{#- De zoekresultaten (een static template): assets/flux/flux.js zoekt in search/search_index.json. -#}
+{% extends "base.html" %}
+{% block titel %}Zoeken · {{ config.site_name | e }}{% endblock %}
+{% block paginatitel %}Zoeken{% endblock %}
+{% block inhoud %}
+<div id="zoekresultaten" data-basis="{{ base_url }}/" aria-live="polite"></div>
+{% endblock %}
