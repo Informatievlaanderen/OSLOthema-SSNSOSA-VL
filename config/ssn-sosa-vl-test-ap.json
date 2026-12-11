@@ -1,0 +1,18 @@
+[
+  {
+    "name": "ssn-sosa-vl-test",
+    "type": "ap",
+    "eap": "output_v2_sideviews.eap",
+    "diagram": "Observatie1",
+    "template": "ssn-sosa-vl-test-ap.j2",
+    "title": "SSN SOSA VL (test zijdiagrammen)",
+    "publication-state": "https://data.vlaanderen.be/id/concept/StandaardStatus/ZonderStatus",
+    "publication-date": "2026-12-11",
+    "license": "https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0",
+    "contributors-file": "stakeholders.csv",
+    "contributors-column": "MijnKolom",
+    "site": "site-skeleton/ssn-sosa-vl-test-ap",
+    "feedbackurl": "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/issues",
+    "standaardregisterurl": "https://data.vlaanderen.be/standaarden/TODO/CORRECT-URL/"
+  }
+]
