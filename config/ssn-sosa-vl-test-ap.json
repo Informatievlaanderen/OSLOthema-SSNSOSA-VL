@@ -2,7 +2,7 @@
   {
     "name": "ssn-sosa-vl-test",
     "type": "ap",
-    "eap": "output_v2_sideviews.eap",
+    "eap": "initial_analysis_ssnsosavl.eap",
     "diagram": "Observatie1",
     "template": "ssn-sosa-vl-test-ap.j2",
     "title": "SSN SOSA VL (test zijdiagrammen)",
